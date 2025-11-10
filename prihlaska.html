@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihláška - Dračí soutěž</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Validace formuláře
+        function validateForm(event) {
+            const datum = document.getElementById('narozeni').value;
+            if (datum) {
+                const narozeni = new Date(datum);
+                const dnes = new Date();
+                const rozdil = dnes.getFullYear() - narozeni.getFullYear();
+                const mesic = dnes.getMonth() - narozeni.getMonth();
+                const den = dnes.getDate() - narozeni.getDate();
+
+                if (rozdil < 10 || (rozdil === 10 && (mesic < 0 || (mesic === 0 && den < 0)))) {
+                    alert("Drak musí být starší než 10 let!");
+                    event.preventDefault();
+                    return false;
+                }
+            }
+
+            const kod = document.getElementById('kod').value.trim();
+            const regex = /^[A-Z]{2}-\d+[A-Z]$/;
+            if (kod !== "" && !regex.test(kod)) {
+                alert("Letový kód draka musí být ve formátu: KÓDZEMĚ-ČÍSLOPÍSMENO (např. CZ-48P)");
+                event.preventDefault();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body class="form-page">
+    <header>
+        <h1>Přihláška do Dračí soutěže</h1>
+    </header>
+
+    <main>
+        <form action="mailto:mjirik@spskt.cz" method="post" enctype="multipart/form-data" class="dragon-form" onsubmit="return validateForm(event)">
+            <label for="jmeno">Jméno draka*:</label>
+            <input type="text" id="jmeno" name="jmeno" required>
+
+            <fieldset>
+                <legend>Pohlaví:</legend>
+                <label><input type="radio" name="pohlavi" value="samec"> Samec</label>
+                <label><input type="radio" name="pohlavi" value="samice"> Samice</label>
+            </fieldset>
+
+            <label for="narozeni">Datum narození (drak musí mít alespoň 10 let):</label>
+            <input type="date" id="narozeni" name="narozeni" required>
+
+            <label for="barva">Barva šupin:</label>
+            <input type="color" id="barva" name="barva" style="width:40px; height:40px;">
+
+            <fieldset class="ucet">
+                <legend>Účet draka</legend>
+                <label for="email">Email*:</label>
+                <input type="email" id="email" name="email" required placeholder="např. ohnivy@drak.cz">
+
+                <label for="heslo">Heslo*:</label>
+                <input type="password" id="heslo" name="heslo" required>
+            </fieldset>
+
+            <label for="osoby">Počet sežraných osob (0–1000):</label>
+            <input type="number" id="osoby" name="osoby" min="0" max="1000">
+
+            <label for="dech">Délka ohnivého dechu (0–100 m):</label>
+            <input type="range" id="dech" name="dech" min="0" max="100">
+
+            <label><input type="checkbox" name="certifikat"> Mám certifikát nehořlavosti</label>
+
+            <label for="kod">Letový kód draka:</label>
+            <input type="text" id="kod" name="kod" placeholder="např. CZ-48P" pattern="^[A-Z]{2}-[0-9]+[A-Z]$">
+
+            <label for="obrazek">Obrázek draka:</label>
+            <input type="file" id="obrazek" name="obrazek" accept="image/*">
+
+            <label for="discipliny">Disciplíny:</label>
+            <select id="discipliny" name="discipliny" multiple size="3">
+                <option>Plivání ohně na cíl</option>
+                <option>Nejhlasitější řev</option>
+                <option>Let mezi sopkami</option>
+            </select>
+
+            <div class="buttons">
+                <button type="submit">Odeslat přihlášku</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+
+        <a class="btn" href="index.html">Zpět na hlavní stránku</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dračí liga</p>
+    </footer>
+</body>
+</html>
