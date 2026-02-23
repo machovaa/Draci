@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application - Dragon Contest</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Validace formuláře
+        function validateForm(event) {
+            const datum = document.getElementById('narozeni').value;
+            if (datum) {
+                const narozeni = new Date(datum);
+                const dnes = new Date();
+                const rozdil = dnes.getFullYear() - narozeni.getFullYear();
+                const mesic = dnes.getMonth() - narozeni.getMonth();
+                const den = dnes.getDate() - narozeni.getDate();
+
+                if (rozdil < 10 || (rozdil === 10 && (mesic < 0 || (mesic === 0 && den < 0)))) {
+                    alert("Drak musí být starší než 10 let!");
+                    event.preventDefault();
+                    return false;
+                }
+            }
+
+            const kod = document.getElementById('kod').value.trim();
+            const regex = /^[A-Z]{2}-\d+[A-Z]$/;
+            if (kod !== "" && !regex.test(kod)) {
+                alert("Letový kód draka musí být ve formátu: KÓDZEMĚ-ČÍSLOPÍSMENO (např. CZ-48P)");
+                event.preventDefault();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body class="form-page">
+    <header>
+        <h1>Application for the Dragon Competition</h1>
+    </header>
+
+    <main>
+        <form action="https://formsubmit.co/lmachova@spskt.cz" method="post"> 
+            <label for="text">Name:</label>
+            <input type="text" name="name" required>
+
+            <fieldset>
+                <legend>Gender:</legend>
+                <label><input type="radio" name="pohlavi" value="samec"> Male</label>
+                <label><input type="radio" name="pohlavi" value="samice"> Female</label>
+            </fieldset><br>
+
+            <label for="narozeni">Date of birth (the dragon must be at least 10 years old):</label>
+            <input type="date" id="narozeni" name="narozeni"><br><br>
+
+            <label for="barva">Scale color:</label>
+            <input type="color" id="barva" name="barva" style="width:40px; height:40px;"><br><br>
+
+            <label for="osoby">Number of people eaten (0-1000):</label>
+            <input type="number" id="osoby" name="osoby" min="0" max="1000"><br><br>
+
+            <label for="dech">Length of fire breath (0-100 m):</label>
+            <input type="range" id="dech" name="dech" min="0" max="100"><br><br>
+
+            <label><input type="checkbox" name="certifikat"> I have a fire resistance certificate</label><br><br>
+
+            <label for="kod">Dragon flight code:</label>
+            <input type="text" id="kod" name="kod" placeholder="e.g., CZ-48P" pattern="^[A-Z]{2}-[0-9]+[A-Z]$"><br><br>
+
+            <label for="obrazek">Picture of a dragon:</label>
+            <input type="file" id="obrazek" name="obrazek" accept="image/*"><br><br>
+
+            <label for="discipliny">Disciplines:</label>
+            <select id="discipliny" name="discipliny" multiple size="3">
+                <option>Spitting fire at the target</option>
+                <option>The loudest roar</option>
+                <option>Flight Between the Volcanoes</option>
+            </select><br><br>
+
+            <label for="email">E-mail:</label>
+            <input type="email" name="email" required>
+            <label for="password">Password:</label>
+            <input type="password" name="password" required>
+
+            <div class="buttons">
+                <button type="submit">Submit application</button>
+                <button type="reset">Reset</button>
+            </div>
+
+        <a class="btn" href="ajindex.html">Back to the main page</a>
+    </form>
+    </main>
+    <footer>
+        <p>&copy; 2025 Dragon League</p>
+    </footer>
+</body>
+</html>

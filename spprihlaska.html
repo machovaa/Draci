@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud - Concurso de Dragones</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Validace formuláře
+        function validateForm(event) {
+            const datum = document.getElementById('narozeni').value;
+            if (datum) {
+                const narozeni = new Date(datum);
+                const dnes = new Date();
+                const rozdil = dnes.getFullYear() - narozeni.getFullYear();
+                const mesic = dnes.getMonth() - narozeni.getMonth();
+                const den = dnes.getDate() - narozeni.getDate();
+
+                if (rozdil < 10 || (rozdil === 10 && (mesic < 0 || (mesic === 0 && den < 0)))) {
+                    alert("Drak musí být starší než 10 let!");
+                    event.preventDefault();
+                    return false;
+                }
+            }
+
+            const kod = document.getElementById('kod').value.trim();
+            const regex = /^[A-Z]{2}-\d+[A-Z]$/;
+            if (kod !== "" && !regex.test(kod)) {
+                alert("Letový kód draka musí být ve formátu: KÓDZEMĚ-ČÍSLOPÍSMENO (např. CZ-48P)");
+                event.preventDefault();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body class="form-page">
+    <header>
+        <h1>Solicitud para la Competencia de Dragones</h1>
+    </header>
+
+    <main>
+        <form action="https://formsubmit.co/lmachova@spskt.cz" method="post"> 
+            <label for="text">Nombre:</label>
+            <input type="text" name="name" required>
+
+            <fieldset>
+                <legend>Género:</legend>
+                <label><input type="radio" name="pohlavi" value="samec"> Masculino</label>
+                <label><input type="radio" name="pohlavi" value="samice"> Masculina</label>
+            </fieldset><br>
+
+            <label for="narozeni">Fecha de nacimiento (el dragón debe tener al menos 10 años):</label>
+            <input type="date" id="narozeni" name="narozeni"><br><br>
+
+            <label for="barva">Color de la escala:</label>
+            <input type="color" id="barva" name="barva" style="width:40px; height:40px;"><br><br>
+
+            <label for="osoby">Número de personas comidas (0-1000):</label>
+            <input type="number" id="osoby" name="osoby" min="0" max="1000"><br><br>
+
+            <label for="dech">Longitud del aliento de fuego (0-100 m):</label>
+            <input type="range" id="dech" name="dech" min="0" max="100"><br><br>
+
+            <label><input type="checkbox" name="certifikat">Tengo un certificado de resistencia al fuego</label><br><br>
+
+            <label for="kod">Código de vuelo del dragón:</label>
+            <input type="text" id="kod" name="kod" placeholder="por ejemplo, CZ-48P" pattern="^[A-Z]{2}-[0-9]+[A-Z]$"><br><br>
+
+            <label for="obrazek">Imagen de un dragón:</label>
+            <input type="file" id="obrazek" name="obrazek" accept="image/*"><br><br>
+
+            <label for="discipliny">Disciplinas:</label>
+            <select id="discipliny" name="discipliny" multiple size="3">
+                <option>Escupiendo fuego al objetivo</option>
+                <option>El rugido más fuerte</option>
+                <option>Vuelo entre los volcanes</option>
+            </select><br><br>
+
+            <label for="email">E-mail:</label>
+            <input type="email" name="email" required>
+            <label for="password">Contraseña:</label>
+            <input type="password" name="password" required>
+
+            <div class="buttons">
+                <button type="submit">Enviar solicitud</button>
+                <button type="reset">Restablecer</button>
+            </div>
+
+        <a class="btn" href="spindex.html">Volver a la página principal</a>
+    </form>
+    </main>
+    <footer>
+        <p>&copy; Liga del Dragón 2025</p>
+    </footer>
+</body>
+</html>

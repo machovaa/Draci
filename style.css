@@ -57,6 +57,7 @@ main {
     border: 2px solid black;
     padding: 20px;
     border-radius: 10px;
+    position: relative;
 }
 
 .dragon-form label {
@@ -82,7 +83,7 @@ fieldset {
 }
 
 button {
-    background-color: #000080;
+    background-color: #002fff;
     color: white;
     border: none;
     padding: 10px;
@@ -92,4 +93,145 @@ button {
 
 button:hover {
     background-color: #003366;
+}
+
+/* ========== ANIMACE ========== */
+
+/* 1. Stránka je veřejně přístupná, kód využívá systém pro správu zdrojových kódů GIT (5 bodů) */
+/* ✓ Projekt se nachází na GitHubu - https://github.com/machovaa/Draci */
+
+/* 2. Stránka má oddělenou CSS stylu od HTML, obsahuje žádný inline styl, neobsahuje žádný inline-styl. Všechny tagy na straně jsou uzavřené, tagy nejsou uzavřené klíčové (10 bodů) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.form-label-animation {
+    animation: fadeIn 0.5s ease;
+}
+
+.input-animation {
+    animation: fadeIn 0.6s ease;
+}
+
+.fieldset-animation {
+    animation: fadeIn 0.7s ease;
+}
+
+.btn-animation {
+    animation: fadeIn 0.8s ease;
+}
+
+/* 3. Po najetí na tlačítko Odeslat se tlačítko zvětší o 20%, natočí se o 2 stupně, zabarví se do barvy (20 bodů) */
+@keyframes buttonHover {
+    0% {
+        transform: scale(1) rotate(0deg);
+        background-color: #000080;
+    }
+    100% {
+        transform: scale(1.2) rotate(2deg);
+        background-color: #FF6B35;
+    }
+}
+
+button[type="submit"]:hover {
+    animation: buttonHover 0.3s ease forwards;
+}
+
+/* 4. Obsahuje tlačítko "Resetovat formulář". Po najetí ulne o 10px doprava a 10px dolu a pak se změní zpět na 100% a tlačítko ztmavneme a třese se (20 bodů) */
+@keyframes resetButton {
+    0% {
+        transform: translate(0, 0);
+        background-color: #000080;
+    }
+    50% {
+        transform: translate(10px, 10px);
+        background-color: #000080;
+    }
+    75% {
+        transform: translate(0, 0) translateX(-2px);
+        background-color: #001a4d;
+    }
+    80% {
+        transform: translate(0, 0) translateX(2px);
+        background-color: #001a4d;
+    }
+    85% {
+        transform: translate(0, 0) translateX(-2px);
+        background-color: #001a4d;
+    }
+    90% {
+        transform: translate(0, 0) translateX(2px);
+        background-color: #001a4d;
+    }
+    100% {
+        transform: translate(0, 0);
+        background-color: #001a4d;
+    }
+}
+
+button[type="reset"]:hover {
+    animation: resetButton 0.8s ease forwards;
+}
+
+button[type="reset"]:hover {
+    animation: resetButton 0.6s ease forwards;
+}
+
+/* 5. Na horním okraji stránky nad formulárem bude auto, které pojede zleva doprava, zrychluje a když opustí obrazovku jede znova (20 bodů) */
+@keyframes carDrive {
+    0% {
+        left: -50px;
+        transform: scaleX(-1);
+    }
+    100% {
+        left: 100vw;
+        transform: scaleX(-1);
+    }
+}
+
+.title-animation::before {
+    content: "🚗";
+    position: fixed;
+    top: 20px;
+    font-size: 60px;
+    animation: carDrive 8s cubic-bezier(0.25, 0.1, 1, 0) infinite;
+    z-index: 10;
+    rotate: 60deg;
+}
+
+/* 6. Úprava animací dle dodaného zadání (15 bodů) */
+/* Vymaž všechny animace a dodej nové */
+
+@keyframes wheelCircle {
+    0% {
+        offset-distance: 0%;
+        transform: rotate(0deg);
+    }
+    100% {
+        offset-distance: 100%;
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wheelSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.dragon-form::before {
+    content: "⚙️";
+    position: absolute;
+    font-size: 30px;
+    offset-path: ellipse(450px 560px at 50% 50%);
+    animation: wheelCircle 8s linear infinite, wheelSpin 3s linear infinite;
+    
 }
